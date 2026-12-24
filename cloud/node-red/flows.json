@@ -1,0 +1,1164 @@
+[
+ {
+  "id": "tabIngest",
+  "type": "tab",
+  "label": "Ingest ke InfluxDB",
+  "disabled": false,
+  "info": "MQTT -> line protocol -> InfluxDB, dengan antrean coba ulang."
+ },
+ {
+  "id": "tabDash",
+  "type": "tab",
+  "label": "Dashboard kendali",
+  "disabled": false,
+  "info": "Keadaan sistem, empat halaman Dashboard 2.0, dan perintah operator."
+ },
+ {
+  "id": "tlsEmqx",
+  "type": "tls-config",
+  "name": "CA EMQX",
+  "cert": "",
+  "key": "",
+  "ca": "/certs/emqx-ca.crt",
+  "certname": "",
+  "keyname": "",
+  "caname": "",
+  "servername": "${CLOUD_HOST}",
+  "verifyservercert": true,
+  "alpnprotocol": ""
+ },
+ {
+  "id": "brEmqx",
+  "type": "mqtt-broker",
+  "name": "EMQX (dashboard)",
+  "broker": "${CLOUD_HOST}",
+  "port": "8883",
+  "tls": "tlsEmqx",
+  "clientid": "nodered-dashboard",
+  "autoConnect": true,
+  "usetls": true,
+  "protocolVersion": "4",
+  "keepalive": "30",
+  "cleansession": false,
+  "autoUnsubscribe": false,
+  "birthTopic": "",
+  "birthQos": "0",
+  "birthRetain": "false",
+  "birthPayload": "",
+  "birthMsg": {},
+  "closeTopic": "",
+  "closeQos": "0",
+  "closeRetain": "false",
+  "closePayload": "",
+  "closeMsg": {},
+  "willTopic": "",
+  "willQos": "0",
+  "willRetain": "false",
+  "willPayload": "",
+  "willMsg": {},
+  "userProps": "",
+  "sessionExpiry": "",
+  "credentials": {
+   "user": "${DASH_USER}",
+   "password": "${DASH_PASS}"
+  }
+ },
+ {
+  "id": "uiBase",
+  "type": "ui-base",
+  "name": "Tandon IoT",
+  "path": "/dashboard",
+  "appIcon": "",
+  "includeClientData": true,
+  "acceptsClientConfig": [
+   "ui-notification",
+   "ui-control"
+  ],
+  "showPathInSidebar": false,
+  "headerContent": "page",
+  "navigationStyle": "default",
+  "titleBarStyle": "default",
+  "showReconnectNotification": true,
+  "notificationDisplayTime": 1,
+  "showDisconnectNotification": true,
+  "allowInstall": false
+ },
+ {
+  "id": "uiTheme",
+  "type": "ui-theme",
+  "name": "Tandon",
+  "colors": {
+   "surface": "#0f4c5c",
+   "primary": "#0b7285",
+   "bgPage": "#f4f6f7",
+   "groupBg": "#ffffff",
+   "groupOutline": "#d5dde0"
+  },
+  "sizes": {
+   "density": "default",
+   "pagePadding": "12px",
+   "groupGap": "12px",
+   "groupBorderRadius": "6px",
+   "widgetGap": "10px"
+  }
+ },
+ {
+  "id": "pgRingkas",
+  "type": "ui-page",
+  "name": "Ringkasan",
+  "ui": "uiBase",
+  "path": "/ringkasan",
+  "icon": "view-dashboard",
+  "layout": "grid",
+  "theme": "uiTheme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 1,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pgKendali",
+  "type": "ui-page",
+  "name": "Kendali",
+  "ui": "uiBase",
+  "path": "/kendali",
+  "icon": "tune",
+  "layout": "grid",
+  "theme": "uiTheme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 2,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pgTren",
+  "type": "ui-page",
+  "name": "Tren",
+  "ui": "uiBase",
+  "path": "/tren",
+  "icon": "chart-line",
+  "layout": "grid",
+  "theme": "uiTheme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 3,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "pgReg",
+  "type": "ui-page",
+  "name": "Registri",
+  "ui": "uiBase",
+  "path": "/registri",
+  "icon": "shield-check",
+  "layout": "grid",
+  "theme": "uiTheme",
+  "breakpoints": [
+   {
+    "name": "Default",
+    "px": "0",
+    "cols": "3"
+   },
+   {
+    "name": "Tablet",
+    "px": "576",
+    "cols": "6"
+   },
+   {
+    "name": "Small Desktop",
+    "px": "768",
+    "cols": "9"
+   },
+   {
+    "name": "Desktop",
+    "px": "1024",
+    "cols": "12"
+   }
+  ],
+  "order": 4,
+  "className": "",
+  "visible": "true",
+  "disabled": "false"
+ },
+ {
+  "id": "gStatus",
+  "type": "ui-group",
+  "name": "Status sistem",
+  "page": "pgRingkas",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gTank1",
+  "type": "ui-group",
+  "name": "Tandon bawah (Node 1)",
+  "page": "pgRingkas",
+  "width": "4",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gTank2",
+  "type": "ui-group",
+  "name": "Toren atas (Node 2)",
+  "page": "pgRingkas",
+  "width": "4",
+  "height": "1",
+  "order": 3,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gAmp",
+  "type": "ui-group",
+  "name": "Arus pompa",
+  "page": "pgRingkas",
+  "width": "4",
+  "height": "1",
+  "order": 4,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gCtl",
+  "type": "ui-group",
+  "name": "Kendali",
+  "page": "pgKendali",
+  "width": "6",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gAck",
+  "type": "ui-group",
+  "name": "Umpan balik perintah",
+  "page": "pgKendali",
+  "width": "6",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gUji",
+  "type": "ui-group",
+  "name": "Uji kinerja",
+  "page": "pgKendali",
+  "width": "6",
+  "height": "1",
+  "order": 3,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gLvl",
+  "type": "ui-group",
+  "name": "Level 15 menit",
+  "page": "pgTren",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gA",
+  "type": "ui-group",
+  "name": "Arus pompa 15 menit",
+  "page": "pgTren",
+  "width": "6",
+  "height": "1",
+  "order": 2,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gQ",
+  "type": "ui-group",
+  "name": "Kedalaman antrean gateway",
+  "page": "pgTren",
+  "width": "6",
+  "height": "1",
+  "order": 3,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gEv",
+  "type": "ui-group",
+  "name": "Daftar event",
+  "page": "pgTren",
+  "width": "12",
+  "height": "1",
+  "order": 4,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "gReg",
+  "type": "ui-group",
+  "name": "Registri node",
+  "page": "pgReg",
+  "width": "12",
+  "height": "1",
+  "order": 1,
+  "showTitle": true,
+  "className": "",
+  "visible": "true",
+  "disabled": "false",
+  "groupType": "default"
+ },
+ {
+  "id": "mqIn",
+  "type": "mqtt in",
+  "z": "tabIngest",
+  "name": "tandon/gw01/#",
+  "topic": "tandon/gw01/#",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "brEmqx",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 80,
+  "wires": [
+   [
+    "fnLP"
+   ]
+  ]
+ },
+ {
+  "id": "fnLP",
+  "type": "function",
+  "z": "tabIngest",
+  "name": "ke line protocol",
+  "func": "// Ubah pesan MQTT menjadi line protocol dan simpan di antrean. Cap waktu titik = t_gw,\n// sehingga pengiriman ulang menimpa titik yang sama dan tidak menghasilkan duplikat.\nconst m = msg.payload, [, , dev, kind] = msg.topic.split(\"/\");\nif (!m || typeof m !== \"object\" || !m.t_gw) return null;\nconst tag = v => String(v).replace(/[,= ]/g, \"\\\\$&\");\nconst str = v => `\"${String(v).replace(/[\"\\\\]/g, \"\\\\$&\")}\"`;\nconst num = (o, k) => Number.isFinite(o[k]) ? `${k}=${o[k]}` : null;\nconst int = (o, k) => Number.isFinite(o[k]) ? `${k}=${Math.trunc(o[k])}i` : null;\nconst bool = (o, k) => typeof o[k] === \"boolean\" ? `${k}=${o[k]}` : null;\nconst text = (o, k) => o[k] !== undefined && o[k] !== null ? `${k}=${str(o[k])}` : null;\nconst lines = context.get(\"lines\") || [];\nconst add = (head, fields) => {\n    const f = fields.filter(Boolean);\n    if (f.length) lines.push(`${head} ${f.join(\",\")} ${m.t_gw}`);\n};\nconst src = \"source=measured\", scenario = global.get(\"scenario\") || \"normal\";\n\nif (dev === \"gateway\") {\n    if (kind === \"telemetry\") add(\"gateway\", [int(m, \"queue_depth\"), bool(m, \"uplink_ok\")]);\n} else if (kind === \"telemetry\") {\n    add(`telemetry,node=${tag(dev)},${src}`, [num(m, \"level_pct\"), num(m, \"pump_a\"), text(m, \"pump\"), bool(m, \"lockout\"),\n        text(m, \"valve\"), int(m, \"float\"), bool(m, \"fault\"), int(m, \"seq\"), int(m, \"boot\"), int(m, \"ts_ms\"), int(m, \"up_ms\")]);\n    // Latensi hanya dihitung untuk pesan yang tidak sempat tertahan di outbox.\n    const now = Date.now(), live = now - m.t_gw < 5000;\n    add(`qos,node=${tag(dev)},scenario=${tag(scenario)}`,\n        [live && m.ts_ms ? `latency_ms=${now - m.ts_ms}` : null, live ? `cloud_ms=${now - m.t_gw}` : null, num(m, \"rtt_ms\")]);\n} else if (kind === \"event\") {\n    add(`event,node=${tag(dev)},type=${tag(m.type)},${src}`, [num(m, \"level_pct\"), num(m, \"pump_a\"), text(m, \"detail\"), int(m, \"boot\")]);\n} else if (kind === \"status\") {\n    add(`status,node=${tag(dev)}`, [text(m, \"state\"), int(m, \"boot\")]);\n} else if (kind === \"ack\") {\n    const sent = (global.get(\"sent\") || {})[m.req];\n    add(`command,node=${tag(dev)},origin=${tag(m.origin || \"lain\")}`, [text(m, \"cmd\"), text(m, \"state\"),\n        Number.isFinite(m.cmd_seq) ? `seq=${m.cmd_seq}i` : null, text(m, \"result\"), text(m, \"reason\"), sent ? `latency_ms=${Date.now() - sent}` : null]);\n}\nif (lines.length > 20000) lines.splice(0, lines.length - 20000);\ncontext.set(\"lines\", lines);\nflow.set(\"lines\", lines);\nreturn null;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 360,
+  "y": 80,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "tick1",
+  "type": "inject",
+  "z": "tabIngest",
+  "name": "tiap 1 s",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "2",
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 130,
+  "y": 160,
+  "wires": [
+   [
+    "fnFlush"
+   ]
+  ]
+ },
+ {
+  "id": "fnFlush",
+  "type": "function",
+  "z": "tabIngest",
+  "name": "kirim batch",
+  "func": "// Satu permintaan tulis per detik. Baris dihapus dari antrean hanya setelah InfluxDB menjawab 204.\nif (flow.get(\"busy\") && Date.now() - flow.get(\"busy\") < 15000) return null;\nconst lines = flow.get(\"lines\") || [];\nif (!lines.length) return null;\nconst n = Math.min(lines.length, 2000);\nflow.set(\"busy\", Date.now());\nreturn {\n    count: n, method: \"POST\", payload: lines.slice(0, n).join(\"\\n\"),\n    url: `${env.get(\"INFLUX_URL\")}/api/v2/write?org=${env.get(\"INFLUX_ORG\")}&bucket=${env.get(\"INFLUX_BUCKET\")}&precision=ms`,\n    headers: { Authorization: `Token ${env.get(\"INFLUX_TOKEN\")}`, \"Content-Type\": \"text/plain; charset=utf-8\" }\n};",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 330,
+  "y": 160,
+  "wires": [
+   [
+    "httpInflux"
+   ]
+  ]
+ },
+ {
+  "id": "httpInflux",
+  "type": "http request",
+  "z": "tabIngest",
+  "name": "tulis ke InfluxDB",
+  "method": "use",
+  "ret": "txt",
+  "paytoqs": "ignore",
+  "url": "",
+  "tls": "",
+  "persist": true,
+  "proxy": "",
+  "insecureHTTPParser": false,
+  "authType": "",
+  "senderr": false,
+  "headers": [],
+  "requestTimeout": "10000",
+  "x": 520,
+  "y": 160,
+  "wires": [
+   [
+    "fnRes"
+   ]
+  ]
+ },
+ {
+  "id": "fnRes",
+  "type": "function",
+  "z": "tabIngest",
+  "name": "cek jawaban",
+  "func": "const code = msg.statusCode, lines = flow.get(\"lines\") || [];\nflow.set(\"busy\", 0);\nif (code === 204) {\n    lines.splice(0, msg.count);\n    const total = (context.get(\"total\") || 0) + msg.count;\n    context.set(\"total\", total);\n    node.status({ fill: \"green\", shape: \"dot\", text: `204, total ${total} titik, antre ${lines.length}` });\n} else if (code === 400) {                      // baris rusak: dibuang agar antrean tidak macet\n    lines.splice(0, msg.count);\n    node.error(`InfluxDB menolak ${msg.count} baris: ${String(msg.payload).slice(0, 300)}`);\n    node.status({ fill: \"red\", shape: \"ring\", text: \"400, baris dibuang\" });\n} else {                                        // 401, 5xx, atau tidak terjangkau: coba lagi detik berikutnya\n    node.status({ fill: \"red\", shape: \"ring\", text: `${code || \"gagal\"}, antre ${lines.length}, dicoba lagi` });\n}\nreturn null;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 710,
+  "y": 160,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "mqIn2",
+  "type": "mqtt in",
+  "z": "tabDash",
+  "name": "tandon/gw01/#",
+  "topic": "tandon/gw01/#",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "brEmqx",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 120,
+  "y": 80,
+  "wires": [
+   [
+    "fnState"
+   ]
+  ]
+ },
+ {
+  "id": "tick2",
+  "type": "inject",
+  "z": "tabDash",
+  "name": "tiap 1 s",
+  "props": [
+   {
+    "p": "topic",
+    "vt": "str"
+   }
+  ],
+  "repeat": "1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": "1",
+  "topic": "tick",
+  "payload": "",
+  "payloadType": "date",
+  "x": 120,
+  "y": 140,
+  "wires": [
+   [
+    "fnState"
+   ]
+  ]
+ },
+ {
+  "id": "fnState",
+  "type": "function",
+  "z": "tabDash",
+  "name": "keadaan sistem",
+  "func": "// Keluaran: 1 keadaan lengkap, 2 level Node 1, 3 level Node 2, 4 arus, 5 grafik level, 6 grafik arus, 7 grafik antrean\nconst S = context.get(\"S\") || { gw: {}, nodes: {}, events: [], acks: [], registry: [] };\nconst now = Date.now(), out = [null, null, null, null, null, null, null];\nif (msg.topic !== \"tick\") {\n    const m = msg.payload, [, , name, kind] = msg.topic.split(\"/\");\n    if (!m || typeof m !== \"object\") return null;\n    if (name === \"gateway\") {\n        if (kind === \"status\") S.gw = m;\n        if (kind === \"registry\") S.registry = m.nodes || [];\n        if (kind === \"telemetry\") { S.q = m.queue_depth; out[6] = { topic: \"antrean\", payload: m.queue_depth, timestamp: m.t_gw }; }\n    } else {\n        const n = S.nodes[name] = S.nodes[name] || { events: 0 };\n        if (kind === \"status\") Object.assign(n, { online: m.state === \"online\", boot: m.boot || n.boot, fw: m.fw || n.fw });\n        if (kind === \"telemetry\" && !(n.t > m.t_gw)) {\n            Object.assign(n, m, { t: m.t_gw });\n            if (name === \"node01\") { out[1] = { payload: m.level_pct }; out[3] = { payload: m.pump_a }; out[5] = { topic: \"arus\", payload: m.pump_a, timestamp: m.t_gw }; }\n            if (name === \"node02\") out[2] = { payload: m.level_pct };\n            if (name === \"node01\" || name === \"node02\") out[4] = { topic: name === \"node01\" ? \"Tandon bawah\" : \"Toren atas\", payload: m.level_pct, timestamp: m.t_gw };\n        }\n        if (kind === \"event\" && !S.events.some(e => e.t === m.t_gw && e.node === name))\n            S.events = [{ t: m.t_gw, node: name, type: m.type, detail: m.detail, level: m.level_pct }, ...S.events].slice(0, 50);\n        if (kind === \"ack\") {\n            const sent = (global.get(\"sent\") || {})[m.req], ms = sent ? now - sent : null;\n            S.acks = [{ t: m.t_gw, node: name, cmd: m.cmd || \"\", state: m.state || \"\", origin: m.origin || \"\", result: m.result, reason: m.reason || \"\", ms }, ...S.acks].slice(0, 12);\n            if (ms !== null && global.get(\"rttRun\")) { const r = global.get(\"rttMs\") || []; r.push(ms); global.set(\"rttMs\", r); }\n        }\n    }\n    context.set(\"S\", S);\n    if (kind === \"telemetry\" && name !== \"node01\" && name !== \"node02\") return out;\n}\nconst age = t => t ? Math.max(0, Math.round((now - t) / 1000)) : null;\nconst A = [], n1 = S.nodes.node01 || {}, n2 = S.nodes.node02 || {};\nif (S.gw.state !== \"online\") A.push([\"error\", \"Gateway offline\"]);\nfor (const [k, n] of [[\"Node 1\", n1], [\"Node 2\", n2]]) {\n    if (!n.online) A.push([\"error\", `${k} offline`]);\n    else if (age(n.t) === null || age(n.t) > 15) A.push([\"warning\", `Data ${k} basi (${age(n.t) ?? \"-\"} s)`]);\n    if (n.fault) A.push([\"error\", `${k}: sensor bermasalah`]);\n}\nif (n1.lockout) A.push([\"error\", \"Pompa terkunci (lockout)\"]);\nif (n2.valve === \"CLOSE\" && !n2.fault) A.push([\"warning\", n2.float || n2.level_pct >= 85 ? \"Toren penuh, katup menutup\" : \"Katup masuk tertutup\"]);\nif (S.gw.blocked) A.push([\"warning\", `Auto-fill diblokir: ${S.gw.blocked}`]);\nconst r = (global.get(\"rttMs\") || []).slice().sort((a, b) => a - b), q = p => r.length ? r[Math.min(r.length - 1, Math.ceil(p * r.length) - 1)] : null;\nout[0] = { payload: {\n    now, gw: { ...S.gw, queue: S.q ?? S.gw.queue, age: age(S.gw.t_gw) }, n1: { ...n1, age: age(n1.t) }, n2: { ...n2, age: age(n2.t) },\n    alarms: A, events: S.events, acks: S.acks, registry: S.registry, scenario: global.get(\"scenario\") || \"normal\",\n    rtt: { run: global.get(\"rttRun\") || 0, n: r.length, p50: q(0.5), p95: q(0.95) }\n} };\nreturn out;",
+  "outputs": 7,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 320,
+  "y": 80,
+  "wires": [
+   [
+    "tplStatus",
+    "tplCtl",
+    "tplAck",
+    "tplUji",
+    "tplEv",
+    "tplReg"
+   ],
+   [
+    "gg1"
+   ],
+   [
+    "gg2"
+   ],
+   [
+    "gga"
+   ],
+   [
+    "chL"
+   ],
+   [
+    "chA"
+   ],
+   [
+    "chQ"
+   ]
+  ]
+ },
+ {
+  "id": "gg1",
+  "type": "ui-gauge",
+  "z": "tabDash",
+  "name": "Level tandon bawah",
+  "group": "gTank1",
+  "order": 1,
+  "value": "payload",
+  "valueType": "msg",
+  "width": "4",
+  "height": "4",
+  "gtype": "gauge-tank",
+  "gstyle": "needle",
+  "title": "Level tandon bawah",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "%",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#c92a2a",
+    "text": "",
+    "textType": "label"
+   },
+   {
+    "from": "15",
+    "color": "#e8a200",
+    "text": "",
+    "textType": "label"
+   },
+   {
+    "from": "25",
+    "color": "#1c7ed6",
+    "text": "",
+    "textType": "label"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 620,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "gg2",
+  "type": "ui-gauge",
+  "z": "tabDash",
+  "name": "Level toren",
+  "group": "gTank2",
+  "order": 1,
+  "value": "payload",
+  "valueType": "msg",
+  "width": "4",
+  "height": "4",
+  "gtype": "gauge-tank",
+  "gstyle": "needle",
+  "title": "Level toren",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "%",
+  "icon": "",
+  "prefix": "",
+  "suffix": "%",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#e8a200",
+    "text": "",
+    "textType": "label"
+   },
+   {
+    "from": "30",
+    "color": "#1c7ed6",
+    "text": "",
+    "textType": "label"
+   },
+   {
+    "from": "95",
+    "color": "#c92a2a",
+    "text": "",
+    "textType": "label"
+   }
+  ],
+  "min": 0,
+  "max": 100,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 620,
+  "y": 100,
+  "wires": []
+ },
+ {
+  "id": "gga",
+  "type": "ui-gauge",
+  "z": "tabDash",
+  "name": "Arus pompa",
+  "group": "gAmp",
+  "order": 1,
+  "value": "payload",
+  "valueType": "msg",
+  "width": "4",
+  "height": "4",
+  "gtype": "gauge-half",
+  "gstyle": "needle",
+  "title": "Arus pompa",
+  "alwaysShowTitle": false,
+  "floatingTitlePosition": "top-left",
+  "units": "A",
+  "icon": "",
+  "prefix": "",
+  "suffix": "",
+  "segments": [
+   {
+    "from": "0",
+    "color": "#868e96",
+    "text": "",
+    "textType": "label"
+   },
+   {
+    "from": "1.2",
+    "color": "#2b8a3e",
+    "text": "",
+    "textType": "label"
+   },
+   {
+    "from": "3.9",
+    "color": "#c92a2a",
+    "text": "",
+    "textType": "label"
+   }
+  ],
+  "min": 0,
+  "max": 5,
+  "sizeThickness": 16,
+  "sizeGap": 4,
+  "sizeKeyThickness": 8,
+  "styleRounded": true,
+  "styleGlow": false,
+  "className": "",
+  "x": 620,
+  "y": 140,
+  "wires": []
+ },
+ {
+  "id": "chL",
+  "type": "ui-chart",
+  "z": "tabDash",
+  "group": "gLvl",
+  "name": "Level",
+  "label": "",
+  "order": 1,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "timestamp",
+  "xAxisPropertyType": "msg",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "HH:mm:ss",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "%",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "0",
+  "ymax": "100",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 2,
+  "showLegend": true,
+  "removeOlder": "15",
+  "removeOlderUnit": "60",
+  "removeOlderPoints": "",
+  "colors": [
+   "#1c7ed6",
+   "#e8590c",
+   "#aec7e8",
+   "#2ca02c",
+   "#98df8a",
+   "#d62728",
+   "#ff9896",
+   "#9467bd",
+   "#c5b0d5"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 0,
+  "height": "6",
+  "className": "",
+  "interpolation": "linear",
+  "x": 620,
+  "y": 180,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "chA",
+  "type": "ui-chart",
+  "z": "tabDash",
+  "group": "gA",
+  "name": "Arus",
+  "label": "",
+  "order": 1,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "timestamp",
+  "xAxisPropertyType": "msg",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "HH:mm:ss",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "A",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "0",
+  "ymax": "5",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 2,
+  "showLegend": true,
+  "removeOlder": "15",
+  "removeOlderUnit": "60",
+  "removeOlderPoints": "",
+  "colors": [
+   "#2b8a3e",
+   "#ff7f0e",
+   "#aec7e8",
+   "#2ca02c",
+   "#98df8a",
+   "#d62728",
+   "#ff9896",
+   "#9467bd",
+   "#c5b0d5"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 0,
+  "height": "6",
+  "className": "",
+  "interpolation": "linear",
+  "x": 620,
+  "y": 220,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "chQ",
+  "type": "ui-chart",
+  "z": "tabDash",
+  "group": "gQ",
+  "name": "Antrean",
+  "label": "",
+  "order": 1,
+  "chartType": "line",
+  "category": "topic",
+  "categoryType": "msg",
+  "xAxisLabel": "",
+  "xAxisProperty": "timestamp",
+  "xAxisPropertyType": "msg",
+  "xAxisType": "time",
+  "xAxisFormat": "",
+  "xAxisFormatType": "HH:mm:ss",
+  "xmin": "",
+  "xmax": "",
+  "yAxisLabel": "pesan",
+  "yAxisProperty": "payload",
+  "yAxisPropertyType": "msg",
+  "ymin": "0",
+  "ymax": "",
+  "bins": 10,
+  "action": "append",
+  "stackSeries": false,
+  "pointShape": "circle",
+  "pointRadius": 2,
+  "showLegend": true,
+  "removeOlder": "15",
+  "removeOlderUnit": "60",
+  "removeOlderPoints": "",
+  "colors": [
+   "#862e9c",
+   "#ff7f0e",
+   "#aec7e8",
+   "#2ca02c",
+   "#98df8a",
+   "#d62728",
+   "#ff9896",
+   "#9467bd",
+   "#c5b0d5"
+  ],
+  "textColor": [
+   "#666666"
+  ],
+  "textColorDefault": true,
+  "gridColor": [
+   "#e5e5e5"
+  ],
+  "gridColorDefault": true,
+  "width": 0,
+  "height": "6",
+  "className": "",
+  "interpolation": "linear",
+  "x": 620,
+  "y": 260,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "tplStatus",
+  "type": "ui-template",
+  "z": "tabDash",
+  "group": "gStatus",
+  "page": "",
+  "ui": "",
+  "name": "status dan alarm",
+  "order": 1,
+  "width": "0",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div v-if=\"s\">\n    <div class=\"d-flex flex-wrap ga-2 mb-3\">\n      <v-chip :color=\"s.gw.state === 'online' ? 'green-darken-2' : 'red-darken-2'\" variant=\"flat\" label>Gateway {{ (s.gw.state || 'tidak diketahui').toUpperCase() }}</v-chip>\n      <v-chip v-for=\"[k, n] in [['Node 1', s.n1], ['Node 2', s.n2]]\" :key=\"k\" :color=\"color(n)\" variant=\"flat\" label>{{ k }} {{ label(n) }}</v-chip>\n      <v-chip label variant=\"outlined\">Mode {{ s.gw.mode || '-' }}</v-chip>\n      <v-chip label variant=\"outlined\">Pompa {{ s.n1.pump || '-' }}</v-chip>\n      <v-chip label variant=\"outlined\">Katup {{ s.n2.valve || '-' }}</v-chip>\n      <v-chip label variant=\"outlined\">Pelampung {{ s.n2.float === undefined ? '-' : s.n2.float ? 'PENUH' : 'NORMAL' }}</v-chip>\n      <v-chip label variant=\"outlined\">Antrean {{ s.gw.queue ?? '-' }}</v-chip>\n    </div>\n    <v-alert v-if=\"!s.alarms.length\" type=\"success\" color=\"green-darken-3\" density=\"compact\" variant=\"tonal\">Tidak ada alarm aktif</v-alert>\n    <v-alert v-for=\"a in s.alarms\" :key=\"a[1]\" :type=\"a[0]\" :color=\"a[0] === 'error' ? 'red-darken-3' : 'orange-darken-4'\" density=\"compact\" variant=\"tonal\" class=\"mb-2\">{{ a[1] }}</v-alert>\n  </div>\n  <div v-else>Menunggu data dari broker cloud...</div>\n</template>\n<script>\nexport default {\n  computed: { s() { return this.msg?.payload } },\n  methods: {\n    stale(n) { return n.age === null || n.age === undefined || n.age > 15 },\n    color(n) { return !n.online ? 'red-darken-2' : this.stale(n) ? 'orange-darken-3' : 'green-darken-2' },\n    label(n) { return !n.online ? 'OFFLINE' : this.stale(n) ? `BASI ${n.age ?? '-'} s` : `ONLINE, ${n.age} s lalu` }\n  }\n}\n</script>",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 630,
+  "y": 320,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "tplCtl",
+  "type": "ui-template",
+  "z": "tabDash",
+  "group": "gCtl",
+  "page": "",
+  "ui": "",
+  "name": "kendali",
+  "order": 1,
+  "width": "0",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div v-if=\"s\">\n    <div class=\"text-subtitle-2 mb-1\">Mode</div>\n    <v-btn-toggle :model-value=\"s.gw.mode\" mandatory divided variant=\"outlined\" color=\"primary\" class=\"mb-4\">\n      <v-btn value=\"AUTO\" @click=\"act('mode', { mode: 'AUTO' })\">AUTO</v-btn>\n      <v-btn value=\"MANUAL\" @click=\"act('mode', { mode: 'MANUAL' })\">MANUAL</v-btn>\n    </v-btn-toggle>\n    <div class=\"text-subtitle-2 mb-1\">Pompa: {{ s.n1.pump || '-' }}<span v-if=\"s.n1.lockout\"> (LOCKOUT)</span></div>\n    <div class=\"d-flex ga-2 mb-4\">\n      <v-btn color=\"green-darken-2\" @click=\"cmd('node01', 'pump', 'ON')\">Pompa ON</v-btn>\n      <v-btn color=\"red-darken-2\" @click=\"cmd('node01', 'pump', 'OFF')\">Pompa OFF</v-btn>\n    </div>\n    <div class=\"text-subtitle-2 mb-1\">Katup masuk: {{ s.n2.valve || '-' }}</div>\n    <div class=\"d-flex ga-2 mb-4\">\n      <v-btn variant=\"outlined\" @click=\"cmd('node02', 'valve', 'OPEN')\">Buka katup</v-btn>\n      <v-btn variant=\"outlined\" @click=\"cmd('node02', 'valve', 'CLOSE')\">Tutup katup</v-btn>\n    </div>\n    <div class=\"text-subtitle-2 mb-1\">Perawatan</div>\n    <div class=\"d-flex flex-wrap ga-2\">\n      <v-btn variant=\"outlined\" @click=\"ask('node01', 'reset_lockout', 'Lepas lockout pompa? Pastikan penyebabnya sudah diperiksa.')\">Reset lockout</v-btn>\n      <v-btn variant=\"outlined\" @click=\"ask('node01', 'reboot', 'Restart Node 1? Pompa akan mati.')\">Restart Node 1</v-btn>\n      <v-btn variant=\"outlined\" @click=\"ask('node02', 'reboot', 'Restart Node 2?')\">Restart Node 2</v-btn>\n    </div>\n    <v-dialog v-model=\"open\" max-width=\"420\">\n      <v-card title=\"Konfirmasi\" :text=\"text\">\n        <template #actions><v-btn @click=\"open = false\">Batal</v-btn><v-btn color=\"primary\" variant=\"flat\" @click=\"yes\">Lanjutkan</v-btn></template>\n      </v-card>\n    </v-dialog>\n  </div>\n</template>\n<script>\nexport default {\n  data() { return { open: false, text: '', next: null } },\n  computed: { s() { return this.msg?.payload } },\n  methods: {\n    act(kind, body) { this.send({ kind, payload: body }) },\n    cmd(node, cmd, state) { this.send({ kind: 'cmd', node, payload: { cmd, state } }) },\n    ask(node, cmd, text) { this.next = { node, cmd }; this.text = text; this.open = true },\n    yes() { this.open = false; this.cmd(this.next.node, this.next.cmd) }\n  }\n}\n</script>",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 630,
+  "y": 360,
+  "wires": [
+   [
+    "fnCmd"
+   ]
+  ]
+ },
+ {
+  "id": "tplAck",
+  "type": "ui-template",
+  "z": "tabDash",
+  "group": "gAck",
+  "page": "",
+  "ui": "",
+  "name": "umpan balik",
+  "order": 1,
+  "width": "0",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"tbl-wrap\" v-if=\"s\"><table class=\"tbl\">\n    <thead><tr><th>Waktu</th><th>Perintah</th><th>Hasil</th><th>Latensi</th></tr></thead>\n    <tbody>\n      <tr v-for=\"a in s.acks\" :key=\"a.t + a.cmd\">\n        <td>{{ new Date(a.t).toLocaleTimeString('id-ID') }}</td>\n        <td>{{ a.node }} {{ a.cmd }} {{ a.state }}<span v-if=\"a.origin && a.origin !== 'manual'\"> ({{ a.origin }})</span></td>\n        <td :style=\"{ color: a.result === 'ok' ? '#2b8a3e' : '#c92a2a', fontWeight: 600 }\">{{ a.result }} {{ a.reason }}</td>\n        <td>{{ a.ms === null ? '-' : a.ms + ' ms' }}</td>\n      </tr>\n      <tr v-if=\"!s.acks.length\"><td colspan=\"4\">Belum ada perintah</td></tr>\n    </tbody>\n  </table></div>\n</template>\n<script>export default { computed: { s() { return this.msg?.payload } } }</script>\n<style>\n.tbl-wrap { max-height: 420px; overflow: auto }\n.tbl { width: 100%; border-collapse: collapse; font-size: 14px }\n.tbl th { text-align: left; font-weight: 600; color: #495057 }\n.tbl th, .tbl td { padding: 7px 10px 7px 0; border-bottom: 1px solid #e3e8ea }\n</style>",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 630,
+  "y": 400,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "tplUji",
+  "type": "ui-template",
+  "z": "tabDash",
+  "group": "gUji",
+  "page": "",
+  "ui": "",
+  "name": "uji kinerja",
+  "order": 1,
+  "width": "0",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div v-if=\"s\">\n    <div class=\"text-subtitle-2 mb-1\">Skenario telemetri (aktif: {{ s.scenario }})</div>\n    <div class=\"d-flex flex-wrap ga-2 mb-4\">\n      <v-btn v-for=\"[k, t, ms] in list\" :key=\"k\" size=\"small\" :variant=\"s.scenario === k ? 'flat' : 'outlined'\" color=\"primary\" @click=\"send({ kind: 'scenario', payload: { name: k, ms } })\">{{ t }}</v-btn>\n    </div>\n    <div class=\"text-subtitle-2 mb-1\">Uji latensi aktuasi: 100 perintah pompa ON/OFF tiap 3 s</div>\n    <div class=\"d-flex align-center flex-wrap ga-3\">\n      <v-btn size=\"small\" color=\"primary\" @click=\"send({ kind: 'rtt', payload: s.rtt.run ? 0 : 100 })\">{{ s.rtt.run ? 'Hentikan' : 'Mulai uji' }}</v-btn>\n      <span>{{ s.rtt.run ? 'sisa ' + s.rtt.run + ', ' : '' }}terukur {{ s.rtt.n }}<template v-if=\"s.rtt.n\">, p50 {{ s.rtt.p50 }} ms, p95 {{ s.rtt.p95 }} ms</template></span>\n    </div>\n  </div>\n</template>\n<script>\nexport default {\n  data() { return { list: [['normal', 'Normal 5 s', 5000], ['resolusi_tinggi', 'Resolusi tinggi 1 s', 1000], ['stres', 'Stres 200 ms', 200], ['terganggu', 'Terganggu 5 s', 5000]] } },\n  computed: { s() { return this.msg?.payload } }\n}\n</script>",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 630,
+  "y": 440,
+  "wires": [
+   [
+    "fnCmd"
+   ]
+  ]
+ },
+ {
+  "id": "tplEv",
+  "type": "ui-template",
+  "z": "tabDash",
+  "group": "gEv",
+  "page": "",
+  "ui": "",
+  "name": "daftar event",
+  "order": 1,
+  "width": "0",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"tbl-wrap\" v-if=\"s\"><table class=\"tbl\">\n    <thead><tr><th>Waktu</th><th>Node</th><th>Event</th><th>Rincian</th><th>Level</th></tr></thead>\n    <tbody>\n      <tr v-for=\"e in s.events\" :key=\"e.t + e.node\">\n        <td>{{ new Date(e.t).toLocaleString('id-ID') }}</td><td>{{ e.node }}</td>\n        <td :style=\"{ color: e.type === 'recovered' ? '#2b8a3e' : '#c92a2a', fontWeight: 600 }\">{{ e.type }}</td><td>{{ e.detail }}</td><td>{{ e.level }}%</td>\n      </tr>\n      <tr v-if=\"!s.events.length\"><td colspan=\"5\">Belum ada event sejak Node-RED menyala</td></tr>\n    </tbody>\n  </table></div>\n</template>\n<script>export default { computed: { s() { return this.msg?.payload } } }</script>\n<style>\n.tbl-wrap { max-height: 420px; overflow: auto }\n.tbl { width: 100%; border-collapse: collapse; font-size: 14px }\n.tbl th { text-align: left; font-weight: 600; color: #495057 }\n.tbl th, .tbl td { padding: 7px 10px 7px 0; border-bottom: 1px solid #e3e8ea }\n</style>",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 630,
+  "y": 480,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "tplReg",
+  "type": "ui-template",
+  "z": "tabDash",
+  "group": "gReg",
+  "page": "",
+  "ui": "",
+  "name": "registri",
+  "order": 1,
+  "width": "0",
+  "height": "0",
+  "head": "",
+  "format": "<template>\n  <div class=\"tbl-wrap\" v-if=\"s\"><table class=\"tbl\">\n    <thead><tr><th>Node</th><th>Status</th><th>Koneksi</th><th>Sesi (boot)</th><th>Firmware</th><th>Tindakan</th></tr></thead>\n    <tbody>\n      <tr v-for=\"n in s.registry\" :key=\"n.node\">\n        <td>{{ n.node }}</td>\n        <td><v-chip label size=\"small\" variant=\"flat\" :color=\"{ approved: 'green-darken-2', pending: 'orange-darken-3', revoked: 'red-darken-2' }[n.status]\">{{ n.status }}</v-chip></td>\n        <td>{{ n.online ? 'online' : 'offline' }}</td><td>{{ n.boot || '-' }}</td><td>{{ n.fw || '-' }}</td>\n        <td><v-btn v-if=\"n.status !== 'approved'\" size=\"small\" color=\"primary\" @click=\"send({ kind: 'registry', payload: { node: n.node, action: 'approve' } })\">Setujui</v-btn>\n            <v-btn v-else size=\"small\" variant=\"outlined\" color=\"red-darken-2\" @click=\"send({ kind: 'registry', payload: { node: n.node, action: 'revoke' } })\">Cabut</v-btn></td>\n      </tr>\n      <tr v-if=\"!s.registry.length\"><td colspan=\"6\">Menunggu daftar dari gateway</td></tr>\n    </tbody>\n  </table></div>\n</template>\n<script>export default { computed: { s() { return this.msg?.payload } } }</script>\n<style>\n.tbl-wrap { max-height: 420px; overflow: auto }\n.tbl { width: 100%; border-collapse: collapse; font-size: 14px }\n.tbl th { text-align: left; font-weight: 600; color: #495057 }\n.tbl th, .tbl td { padding: 7px 10px 7px 0; border-bottom: 1px solid #e3e8ea }\n</style>",
+  "storeOutMessages": false,
+  "passthru": false,
+  "resendOnRefresh": true,
+  "templateScope": "local",
+  "className": "",
+  "x": 630,
+  "y": 520,
+  "wires": [
+   [
+    "fnCmd"
+   ]
+  ]
+ },
+ {
+  "id": "fnCmd",
+  "type": "function",
+  "z": "tabDash",
+  "name": "perintah operator",
+  "func": "// Setiap permintaan membawa id dan cap waktu t. Gateway menolak yang terlambat lebih dari 10 s.\nconst B = \"tandon/gw01\", p = msg.payload;\nfunction cmdReq(name, body) {\n    const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, sent = global.get(\"sent\") || {}, now = Date.now();\n    for (const k in sent) if (now - sent[k] > 60000) delete sent[k];\n    sent[id] = now;\n    global.set(\"sent\", sent);\n    node.send({ topic: `${B}/${name}/cmd_req`, qos: 1, retain: false, payload: { id, t: now, ...body } });\n}\nif (msg.kind === \"cmd\") cmdReq(msg.node, p);\nif (msg.kind === \"mode\") node.send({ topic: `${B}/gateway/mode`, qos: 1, retain: true, payload: { mode: p.mode } });\nif (msg.kind === \"registry\") node.send({ topic: `${B}/gateway/registry_req`, qos: 1, retain: false, payload: p });\nif (msg.kind === \"scenario\") {\n    global.set(\"scenario\", p.name);\n    cmdReq(\"node01\", { cmd: \"set_interval\", ms: p.ms });\n    cmdReq(\"node02\", { cmd: \"set_interval\", ms: p.ms });\n}\nif (msg.kind === \"rtt\") {\n    clearInterval(context.timer);\n    global.set(\"rttRun\", p);\n    if (p > 0) {\n        global.set(\"rttMs\", []);\n        const step = () => {\n            const left = global.get(\"rttRun\");\n            if (!left) { clearInterval(context.timer); return; }\n            cmdReq(\"node01\", { cmd: \"pump\", state: left % 2 === 0 ? \"ON\" : \"OFF\" });\n            if (left === 1) { clearInterval(context.timer); setTimeout(() => global.set(\"rttRun\", 0), 5000); } else global.set(\"rttRun\", left - 1);\n        };\n        step();\n        context.timer = setInterval(step, 3000);\n    }\n}\nreturn null;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "clearInterval(context.timer);",
+  "libs": [],
+  "x": 850,
+  "y": 400,
+  "wires": [
+   [
+    "mqOut"
+   ]
+  ]
+ },
+ {
+  "id": "mqOut",
+  "type": "mqtt out",
+  "z": "tabDash",
+  "name": "ke broker cloud",
+  "topic": "",
+  "qos": "",
+  "retain": "",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "brEmqx",
+  "x": 1040,
+  "y": 400,
+  "wires": []
+ }
+]

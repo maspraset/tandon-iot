@@ -1,0 +1,10 @@
+prasetyo-tandon-app.duckdns.org {
+    basic_auth /dashboard* {
+        penguji <HASH>          # isi dari: docker run --rm caddy:2 caddy hash-password
+    }
+    reverse_proxy nodered:1880
+}
+
+influx.prasetyo-tandon-app.duckdns.org {
+    reverse_proxy influxdb:8086
+}

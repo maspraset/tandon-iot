@@ -1,0 +1,30 @@
+services:
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks:
+      default:
+        aliases: [influx.prasetyo-tandon-app.duckdns.org]   # TLS dari Node-RED
+    restart: unless-stopped
+  nodered:
+    image: nodered/node-red:4.0
+    env_file: .env                     # kredensial EMQX, token InfluxDB
+    volumes:
+      - nr-data:/data
+      - ./emqx-ca.crt:/certs/emqx-ca.crt:ro
+    restart: unless-stopped
+  influxdb:
+    image: influxdb:2.7
+    env_file: influx.env               # akun admin dan bucket awal
+    volumes:
+      - influx-data:/var/lib/influxdb2
+      - influx-config:/etc/influxdb2
+    restart: unless-stopped
+volumes:
+  caddy-data: {}
+  nr-data: {}
+  influx-data: {}
+  influx-config: {}

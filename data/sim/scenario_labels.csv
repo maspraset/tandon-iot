@@ -1,0 +1,13 @@
+id,type,node,start,end,magnitude,unit,description,expected_signal
+SC-01,telemetry_gap,node01,2026-11-26T10:12:00+0700,2026-11-26T10:52:00+0700,40.0,menit,"Node 1 putus WiFi, tidak ada telemetri",Celah stempel waktu; lease basi menghentikan pengisian bila sedang berjalan
+SC-02,sensor_stuck,node02,2026-11-27T13:10:00+0700,2026-11-27T15:40:00+0700,150.0,menit,"HC-SR04 toren macet, nilai tetap","Varian nol pada level toren selama 2,5 jam"
+SC-03,leak_small,node02,2026-11-30T21:00:00+0700,2026-12-03T17:00:00+0700,5.0,L/jam,"Flapper kloset bocor, tangki kloset isi ulang ~1,5 L tiap 18 menit",Laju turun level malam (MNF) > 0 pada 3 malam berturut-turut
+SC-04,guests,-,2026-12-04T18:00:00+0700,2026-12-06T16:00:00+0700,6.0,orang,"Dua tamu menginap, penghuni 6 orang",Konsumsi harian naik; bukan kerusakan (anomali kontekstual)
+SC-05,pdam_outage,node01,2026-12-08T05:00:00+0700,2026-12-09T23:00:00+0700,42.0,jam,Pasokan PDAM terhenti,Tandon bawah turun tanpa isi ulang; trip kerja kering dan lockout
+SC-06,leak_medium,node02,2026-12-11T14:00:00+0700,2026-12-12T16:00:00+0700,25.0,L/jam,Pipa distribusi retak setelah toren,MNF tinggi; aliran kontinu > 12 jam
+SC-07,tap_left_open,node02,2026-12-13T09:20:00+0700,2026-12-13T10:35:00+0700,7.0,L/menit,Selang taman lupa ditutup setelah cuci kendaraan,Aliran kontinu besar 75 menit; auto-fill terpicu di tengah kejadian
+SC-08,pump_degradation,node01,2026-12-14T00:00:00+0700,2026-12-20T23:59:00+0700,28.0,% turun debit,Saringan/foot valve tersumbat bertahap,Laju isi toren per siklus turun dari ~25 ke ~18 L/menit; arus turun ~8 %
+SC-09,l1_off_missed,node02,2026-12-16T16:11:50+0700,2026-12-16T17:24:25+0700,95.0,%,Perintah OFF L1 gagal (ack timeout) pada siklus isi pertama hari itu,"Level mencapai 95 %, L0 Node 2 menutup katup + buzzer, gateway mematikan pompa"
+SC-10,telemetry_gap,node02,2026-12-14T02:05:00+0700,2026-12-14T02:25:00+0700,20.0,menit,Node 2 reboot/putus WiFi,"Celah stempel waktu, boot baru"
+SC-11,sensor_spike,both,2026-11-23T00:00:00+0700,2026-12-21T00:00:00+0700,0.0002,peluang/sampel,Pantulan palsu HC-SR04 acak,Pencilan tunggal; tidak memicu L0/L1 karena median 3 sampel
+SC-12,temp_bias,both,2026-11-23T00:00:00+0700,2026-12-21T00:00:00+0700,0.7,% level,Kecepatan suara berubah dengan suhu ruang udara tangki,"Bias harian sinusoidal pada level toren, siang lebih rendah"

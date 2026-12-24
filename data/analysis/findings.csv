@@ -1,0 +1,21 @@
+mulai,selesai,analisis,temuan,detail,label
+2026-11-26T10:12:00+07:00,2026-11-26T10:52:00+07:00,A-12,Celah telemetri node01,40 menit tanpa data,SC-01
+2026-11-27T13:10:00+07:00,2026-11-27T15:40:00+07:00,A-12,Sensor macet node02,nilai tetap 53.30 % selama 150 menit,SC-02
+2026-12-01T01:00:00+07:00,2026-12-03T04:00:00+07:00,A-04,Bocor malam,aliran malam 4.7 L/jam pada 3 malam,SC-03
+2026-12-01T02:25:00+07:00,2026-12-01T14:33:00+07:00,A-05,Aliran tanpa jeda,"12.2 jam tanpa jeda 30 menit, 294 L",SC-03
+2026-12-01T15:04:00+07:00,2026-12-02T00:13:00+07:00,A-05,Aliran tanpa jeda,"9.2 jam tanpa jeda 30 menit, 328 L",SC-03
+2026-12-02T03:22:00+07:00,2026-12-02T13:32:00+07:00,A-05,Aliran tanpa jeda,"10.2 jam tanpa jeda 30 menit, 456 L",SC-03
+2026-12-03T02:55:00+07:00,2026-12-03T18:35:00+07:00,A-05,Aliran tanpa jeda,"15.7 jam tanpa jeda 30 menit, 548 L",SC-03
+2026-12-05T00:00:00+07:00,2026-12-06T00:00:00+07:00,A-02,Pemakaian harian tinggi,"965 L/hari, 40 % di atas median",SC-04
+2026-12-05T05:13:00+07:00,2026-12-05T11:13:00+07:00,A-05,Aliran tanpa jeda,"6.0 jam tanpa jeda 30 menit, 486 L",tidak ada label
+2026-12-06T04:12:00+07:00,2026-12-06T10:13:00+07:00,A-05,Aliran tanpa jeda,"6.0 jam tanpa jeda 30 menit, 489 L",tidak ada label
+2026-12-08T16:36:00+07:00,2026-12-09T22:59:00+07:00,A-08,Pasokan PDAM berhenti,30.4 jam tanpa isi ulang di bawah 90 %,SC-05
+2026-12-09T08:50:30+07:00,2026-12-09T23:08:00+07:00,A-13,Trip kerja kering dan lockout,"level 14.4 %, lockout 14.3 jam, pompa berhenti terkonfirmasi telemetri",SC-05
+2026-12-09T23:17:45+07:00,2026-12-09T23:25:30+07:00,A-13,Trip kerja kering dan lockout,"level 14.8 %, lockout 0.1 jam, pompa berhenti terkonfirmasi telemetri",SC-05
+2026-12-11T13:44:00+07:00,2026-12-12T18:27:00+07:00,A-05,Aliran tanpa jeda,"28.7 jam tanpa jeda 30 menit, 1571 L",SC-06
+2026-12-12T01:00:00+07:00,2026-12-12T04:00:00+07:00,A-04,Bocor malam,aliran malam 24.6 L/jam pada 1 malam,SC-06
+2026-12-13T09:15:00+07:00,2026-12-13T10:36:00+07:00,A-05,Aliran besar terus-menerus,"rata-rata 6.3 L/menit, 515 L",SC-07
+2026-12-14T02:05:00+07:00,2026-12-14T02:25:00+07:00,A-12,Celah telemetri node02,20 menit tanpa data,SC-10
+2026-12-16T16:11:50+07:00,2026-12-16T16:11:50+07:00,A-13,Perintah tanpa ack,"pump off, valve close",SC-09
+2026-12-16T16:13:30+07:00,2026-12-16T17:24:25+07:00,A-13,Anti-luber L0,"level 95.7 %, katup ditutup node",SC-09
+2026-12-17T16:33:00+07:00,2026-12-20T06:30:00+07:00,A-07,Kinerja pompa turun,"laju isi 25.1 menjadi 19.6 L/menit, arus 2.98 menjadi 2.79 A",SC-08

@@ -1,0 +1,739 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_INFLUXDB",
+      "label": "InfluxDB (vm-cloud, Flux)",
+      "description": "Sumber data InfluxDB dengan bahasa Flux dan token grafana-baca",
+      "type": "datasource",
+      "pluginId": "influxdb",
+      "pluginName": "InfluxDB"
+    }
+  ],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "datasource",
+      "id": "influxdb",
+      "name": "InfluxDB",
+      "version": "1.0.0"
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Kelengkapan pesan",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Pemeriksaan seq node01",
+      "description": "Satu baris per sesi boot. Hilang = nomor seq yang terlewat, duplikat = nomor seq yang muncul dua kali",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "query": "from(bucket: \"tandon_live\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetry\" and r.node == \"node01\" and (r._field == \"seq\" or r._field == \"boot\"))\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [\"boot\"])\n  |> sort(columns: [\"seq\"])\n  |> reduce(\n      identity: {n: 0, lo: 0, hi: 0, hilang: 0, duplikat: 0},\n      fn: (r, accumulator) => ({\n          n: accumulator.n + 1,\n          lo: if accumulator.n == 0 then r.seq else accumulator.lo,\n          hi: r.seq,\n          hilang: if accumulator.n > 0 and r.seq > accumulator.hi + 1 then accumulator.hilang + r.seq - accumulator.hi - 1 else accumulator.hilang,\n          duplikat: if accumulator.n > 0 and r.seq == accumulator.hi then accumulator.duplikat + 1 else accumulator.duplikat,\n      }),\n  )\n  |> group()\n  |> map(fn: (r) => ({node: \"node01\", boot: string(v: r.boot), pesan: r.n, seq_awal: r.lo, seq_akhir: r.hi, hilang: r.hilang, duplikat: r.duplikat}))"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hilang"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Duplikat"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "node": 0,
+              "boot": 1,
+              "pesan": 2,
+              "seq_awal": 3,
+              "seq_akhir": 4,
+              "hilang": 5,
+              "duplikat": 6
+            },
+            "renameByName": {
+              "node": "Node",
+              "boot": "Sesi boot",
+              "pesan": "Pesan diterima",
+              "seq_awal": "seq pertama",
+              "seq_akhir": "seq terakhir",
+              "hilang": "Hilang",
+              "duplikat": "Duplikat"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Pemeriksaan seq node02",
+      "description": "Satu baris per sesi boot. Hilang = nomor seq yang terlewat, duplikat = nomor seq yang muncul dua kali",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "query": "from(bucket: \"tandon_live\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetry\" and r.node == \"node02\" and (r._field == \"seq\" or r._field == \"boot\"))\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [\"boot\"])\n  |> sort(columns: [\"seq\"])\n  |> reduce(\n      identity: {n: 0, lo: 0, hi: 0, hilang: 0, duplikat: 0},\n      fn: (r, accumulator) => ({\n          n: accumulator.n + 1,\n          lo: if accumulator.n == 0 then r.seq else accumulator.lo,\n          hi: r.seq,\n          hilang: if accumulator.n > 0 and r.seq > accumulator.hi + 1 then accumulator.hilang + r.seq - accumulator.hi - 1 else accumulator.hilang,\n          duplikat: if accumulator.n > 0 and r.seq == accumulator.hi then accumulator.duplikat + 1 else accumulator.duplikat,\n      }),\n  )\n  |> group()\n  |> map(fn: (r) => ({node: \"node02\", boot: string(v: r.boot), pesan: r.n, seq_awal: r.lo, seq_akhir: r.hi, hilang: r.hilang, duplikat: r.duplikat}))"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hilang"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Duplikat"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "node": 0,
+              "boot": 1,
+              "pesan": 2,
+              "seq_awal": 3,
+              "seq_akhir": 4,
+              "hilang": 5,
+              "duplikat": 6
+            },
+            "renameByName": {
+              "node": "Node",
+              "boot": "Sesi boot",
+              "pesan": "Pesan diterima",
+              "seq_awal": "seq pertama",
+              "seq_akhir": "seq terakhir",
+              "hilang": "Hilang",
+              "duplikat": "Duplikat"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "row",
+      "title": "Status koneksi node",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 5,
+      "type": "state-timeline",
+      "title": "Status node",
+      "description": "Dari pesan status dan LWT. Simulasi Wokwi yang berhenti terlihat sebagai offline",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "query": "awal = from(bucket: \"tandon_live\")\n  |> range(start: 2026-12-01T00:00:00Z, stop: v.timeRangeStart)\n  |> filter(fn: (r) => r._measurement == \"status\" and r._field == \"state\" and r.node == \"node01\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> map(fn: (r) => ({r with _time: v.timeRangeStart}))\n  |> keep(columns: [\"_time\", \"_value\"])\n\nisi = from(bucket: \"tandon_live\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"status\" and r._field == \"state\" and r.node == \"node01\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> keep(columns: [\"_time\", \"_value\"])\n\nunion(tables: [awal, isi])\n  |> sort(columns: [\"_time\"])"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "query": "awal = from(bucket: \"tandon_live\")\n  |> range(start: 2026-12-01T00:00:00Z, stop: v.timeRangeStart)\n  |> filter(fn: (r) => r._measurement == \"status\" and r._field == \"state\" and r.node == \"node02\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> map(fn: (r) => ({r with _time: v.timeRangeStart}))\n  |> keep(columns: [\"_time\", \"_value\"])\n\nisi = from(bucket: \"tandon_live\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"status\" and r._field == \"state\" and r.node == \"node02\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> keep(columns: [\"_time\", \"_value\"])\n\nunion(tables: [awal, isi])\n  |> sort(columns: [\"_time\"])"
+        }
+      ],
+      "options": {
+        "mergeValues": true,
+        "showValue": "auto",
+        "alignValue": "left",
+        "rowHeight": 0.8,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineWidth": 0,
+            "fillOpacity": 80,
+            "spanNulls": false
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "online": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "online"
+                },
+                "offline": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "offline"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Node 1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Node 2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Waktu"
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": []
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Telemetri mentah",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Telemetri node01",
+      "description": "Waktu dan Jeda = jam gateway. Jeda node = jam node sendiri (up_ms); lebih pendek dari Jeda bila simulasi Wokwi berjalan di bawah 100%. Terlewat = nomor seq yang hilang tepat sebelum pesan itu",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "query": "from(bucket: \"tandon_live\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetry\" and r.node == \"node01\")\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [\"boot\"])\n  |> sort(columns: [\"_time\"])\n  |> map(fn: (r) => ({r with d_gw: int(v: r._time) / 1000000, d_up: r.up_ms, d_seq: r.seq}))\n  |> difference(columns: [\"d_gw\", \"d_up\", \"d_seq\"])\n  |> group()\n  |> map(fn: (r) => ({r with jeda_s: float(v: r.d_gw) / 1000.0, jeda_node_s: float(v: r.d_up) / 1000.0, terlewat: r.d_seq - 1}))\n  |> keep(columns: [\"_time\", \"seq\", \"terlewat\", \"jeda_s\", \"jeda_node_s\", \"level_pct\", \"pump_a\", \"pump\"])\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 1000)"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Terlewat"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "_time": 0,
+              "seq": 1,
+              "terlewat": 2,
+              "jeda_s": 3,
+              "jeda_node_s": 4,
+              "level_pct": 5,
+              "pump_a": 6,
+              "pump": 7
+            },
+            "renameByName": {
+              "_time": "Waktu",
+              "seq": "seq",
+              "terlewat": "Terlewat",
+              "jeda_s": "Jeda (s)",
+              "jeda_node_s": "Jeda node (s)",
+              "level_pct": "Level (%)",
+              "pump_a": "Arus (A)",
+              "pump": "Pompa",
+              "valve": "Katup",
+              "float": "Pelampung"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Telemetri node02",
+      "description": "Waktu dan Jeda = jam gateway. Jeda node = jam node sendiri (up_ms); lebih pendek dari Jeda bila simulasi Wokwi berjalan di bawah 100%. Terlewat = nomor seq yang hilang tepat sebelum pesan itu",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "query": "from(bucket: \"tandon_live\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"telemetry\" and r.node == \"node02\")\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [\"boot\"])\n  |> sort(columns: [\"_time\"])\n  |> map(fn: (r) => ({r with d_gw: int(v: r._time) / 1000000, d_up: r.up_ms, d_seq: r.seq}))\n  |> difference(columns: [\"d_gw\", \"d_up\", \"d_seq\"])\n  |> group()\n  |> map(fn: (r) => ({r with jeda_s: float(v: r.d_gw) / 1000.0, jeda_node_s: float(v: r.d_up) / 1000.0, terlewat: r.d_seq - 1}))\n  |> keep(columns: [\"_time\", \"seq\", \"terlewat\", \"jeda_s\", \"jeda_node_s\", \"level_pct\", \"valve\", \"float\"])\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 1000)"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Terlewat"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "_time": 0,
+              "seq": 1,
+              "terlewat": 2,
+              "jeda_s": 3,
+              "jeda_node_s": 4,
+              "level_pct": 5,
+              "valve": 6,
+              "float": 7
+            },
+            "renameByName": {
+              "_time": "Waktu",
+              "seq": "seq",
+              "terlewat": "Terlewat",
+              "jeda_s": "Jeda (s)",
+              "jeda_node_s": "Jeda node (s)",
+              "level_pct": "Level (%)",
+              "pump_a": "Arus (A)",
+              "pump": "Pompa",
+              "valve": "Katup",
+              "float": "Pelampung"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": [
+    "tandon",
+    "uji"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "Asia/Jakarta",
+  "title": "Bukti uji tandon",
+  "uid": "tandon-bukti-uji",
+  "version": 2,
+  "weekStart": ""
+}

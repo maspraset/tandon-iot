@@ -1,0 +1,22 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["8883:8883"]
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/certs:/mosquitto/certs:ro
+      - mosq-data:/mosquitto/data
+    restart: unless-stopped
+  gateway:
+    build: ./gateway
+    env_file: .env                     # kredensial broker edge dan cloud
+    volumes:
+      - gw-data:/data                  # outbox, registri, nomor urut perintah
+      - ./secrets/cmd_session.key:/run/secrets/cmd_session.key:ro
+      - ./secrets/emqx-ca.crt:/certs/emqx-ca.crt:ro
+      - ./mosquitto/certs/ca.crt:/certs/ca.crt:ro
+    depends_on: [mosquitto]
+    restart: unless-stopped
+volumes:
+  mosq-data: {}
+  gw-data: {}

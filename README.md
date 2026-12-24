@@ -1,1 +1,54 @@
-# tandon-iot
+# Sistem IoT Tandon Air Rumah Tangga
+
+Tugas Besar Applied IoT. Dua node ESP32 (simulasi Wokwi) memantau tandon bawah dan toren, mengendalikan pompa dan katup, serta mencegah pompa bekerja kering dan toren meluber.
+
+```
+Wokwi ESP32 ×2 ──MQTTS──▶ Mosquitto + gateway Python ──MQTTS──▶ EMQX Cloud ──▶ Node-RED ──▶ InfluxDB ──▶ Grafana Cloud
+                          (vm-edge)                                            (vm-cloud: dashboard kendali)
+```
+
+## Tautan
+
+| Item | Tautan |
+|---|---|
+| Node 1, tandon bawah dan pompa | https://wokwi.com/projects/483334612528322561 |
+| Node 2, toren, pelampung, katup | https://wokwi.com/projects/483334566926793729 |
+| Dashboard kendali (perlu login) | https://prasetyo-tandon-app.duckdns.org/dashboard |
+| Notebook analitik (Google Colab) | https://colab.research.google.com/github/maspraset/tandon-iot/blob/main/notebooks/analytics.ipynb |
+
+## Isi repositori
+
+| Folder | Isi |
+|---|---|
+| `firmware/` | Kode ESP32 kedua node. `secrets.h` dibuat oleh `edge/siapkan.sh` |
+| `edge/` | Konfigurasi Mosquitto dan gateway: aturan otomatis, interlock, antrean saat internet putus, tanda tangan perintah |
+| `cloud/` | Caddy, Node-RED (`node-red/flows.json`), dan InfluxDB |
+| `grafana/` | `dashboard.json` (riwayat live), `bukti-uji.json` (bukti pengujian), `dashboard-analitik.json` (data sintetis) |
+| `sim/` | Pembangkit data sintetis 28 hari untuk rumah tangga 4 orang |
+| `analytics/` | Analisis A-01 sampai A-13 |
+| `notebooks/` | Analisis yang bisa dijalankan dari browser |
+| `data/` | Data sintetis (`sim/`), hasil analisis (`analysis/`), dan kamus data (`README.md`) |
+| `tests/` | Pemeriksaan data dashboard analitik |
+
+Data di `data/sim/` dan `data/analysis/` **sintetis**. Data dari kedua node disimpan terpisah di InfluxDB.
+
+## Menjalankan analisis
+
+Tanpa memasang apa pun: buka notebook Colab di atas, lalu pilih *Runtime → Run all*.
+
+Di komputer sendiri:
+
+```
+pip install numpy pandas requests
+python analytics/run.py --data data/sim --out data/analysis
+python tests/check_dashboard.py --base https://maspraset.github.io/tandon-iot/data/analysis
+```
+
+## Menjalankan sistem
+
+1. **vm-edge:** letakkan sertifikat broker di `edge/mosquitto/certs/` dan kredensial di `edge/secrets/`, jalankan `edge/siapkan.sh`, lalu `docker compose up -d --build`.
+2. **vm-cloud:** isi `cloud/.env` dan `cloud/influx.env`, ganti hash password di `cloud/Caddyfile`, jalankan `cloud/siapkan.sh`, lalu impor `cloud/node-red/flows.json`.
+3. **Wokwi:** salin `sketch.ino`, `libraries.txt`, dan `secrets.h` ke tiap proyek, lalu tekan Play. Kedua jendela simulasi harus tetap terlihat, karena browser menghentikan simulasi yang tersembunyi.
+4. **Grafana:** tambahkan sumber data InfluxDB (Flux), lalu impor berkas di `grafana/`.
+
+Password, token, dan kunci privat tidak disimpan di repositori ini (lihat `.gitignore`).
