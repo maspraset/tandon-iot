@@ -1,0 +1,14 @@
+== vm-cloud, sesudah pengukuran, 2026-12-25 08:49:02
+Reference ID    : 50484330 (PHC0)
+Stratum         : 1
+Ref time (UTC)  : Fri Dec 25 01:48:56 2026
+System time     : 0.000001151 seconds fast of NTP time
+Last offset     : +0.000001908 seconds
+RMS offset      : 0.000002663 seconds
+Frequency       : 3.052 ppm fast
+Residual freq   : +0.003 ppm
+Skew            : 0.137 ppm
+Root delay      : 0.000000001 seconds
+Root dispersion : 0.000008783 seconds
+Update interval : 8.0 seconds
+Leap status     : Normal

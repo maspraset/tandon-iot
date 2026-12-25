@@ -1,0 +1,5 @@
+Segmen,N,p50,p95
+Node -> gateway (t_gw - ts_ms),618,650,763
+  pembanding: RTT ping/pong / 2,615,212,254
+Gateway -> Node-RED (t_nr - t_gw),618,17,18
+Node-RED -> InfluxDB (permintaan HTTP),690,7,9

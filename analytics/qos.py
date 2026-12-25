@@ -87,7 +87,7 @@ for name in LABEL:
             speed = (last["up"] - first["up"]) / max(1, last["t"] - first["t"]) * 100
             speeds.append(speed)
             used.setdefault(name, []).extend(at_cloud)
-            lat += [cloud[k]["t_nr"] - cloud[k]["ts"] for k in at_cloud if not cloud[k]["held"] and cloud[k]["t_nr"]]
+            lat += [cloud[k]["t_nr"] - cloud[k]["ts"] for k in at_cloud if cloud[k]["t_nr"]]
             n_edge, n_cloud, n_exp, n_held = n_edge + len(at_edge), n_cloud + len(at_cloud), n_exp + len(exp), n_held + len(held)
             seqcheck.append([name, node, boot, s[0], s[-1], len(exp), len(at_edge), len(exp) - len(at_edge), len(at_cloud),
                              len(exp) - len(at_cloud), len(held), f"{speed:.0f}%"])
@@ -98,11 +98,12 @@ for name in LABEL:
     t51.append([LABEL[name], f"{sum(a <= m['t'] <= b for m in edge.values()) / ((b - a) / 1000):.2f}", len(lat), f0(pct(lat, 50)), f0(pct(lat, 95)), f0(pct(lat, 99)),
                 f0(max(lat)), f"{lo:.0f}-{hi:.0f}", f"{n_edge / n_exp:.2%}", f"{n_cloud / n_exp:.2%}", n_held])
 table("Tabel 5.1  Latensi telemetri end-to-end (ms) dan PDR", ["Skenario", "Pesan/s", "N", "p50", "p95", "p99", "Maks", "CI 95% p95",
-      "PDR gateway", "PDR InfluxDB", "Susulan"], t51, "hasil-tabel-5.1.csv")
+      "PDR gateway", "PDR InfluxDB", "Tertahan >2 s"], t51, "hasil-tabel-5.1.csv")
 table("Pemeriksaan celah seq per node dan skenario (10 pesan pertama dibuang)", ["Skenario", "Node", "boot", "seq awal", "seq akhir", "Dikirim",
-      "Tiba di edge", "Hilang", "Di InfluxDB", "Hilang", "Susulan", "Laju simulasi"], seqcheck, "hasil-celah-seq.csv")
+      "Tiba di edge", "Hilang", "Di InfluxDB", "Hilang", "Tertahan", "Laju simulasi"], seqcheck, "hasil-celah-seq.csv")
 
 # ---------- Tabel 5.2: segmen, skenario normal ----------
+# Pesan yang tertahan di node diberi t_gw = waktu pengambilan data, jadi tidak dapat dibagi per segmen.
 norm = [k for k in used.get("normal", []) if not cloud[k]["held"]]
 seg = [["Node -> gateway (t_gw - ts_ms)", [cloud[k]["t_gw"] - cloud[k]["ts"] for k in norm]],
        ["  pembanding: RTT ping/pong / 2", [float(edge[k]["rtt"]) / 2 for k in norm if k in edge and edge[k]["rtt"]]],
@@ -307,11 +308,11 @@ def target(ax, ms, xmax):
 
 if lat_by:
     fig, ax = plt.subplots(figsize=(8, 4.6), dpi=200)
-    xmax = max(2200, max(pct(x, 99.5) for x in lat_by.values()) * 1.1)
+    xmax = max(2200, max(map(max, lat_by.values())) * 1.05)
     for k, x in lat_by.items():
         cdf(ax, x, SERIES[k], f"{LABEL[k]} (N={len(x)}, p95 {id_num(pct(x, 95))} ms)")
     target(ax, 2000, xmax)
-    ax.axhline(95, color=GRID, lw=1.6)
+    ax.axhline(95, color=GRID, lw=1.6, zorder=0.5)
     ax.set(xlim=(0, xmax), ylim=(0, 101), xlabel="Latensi telemetri end-to-end (ms)", ylabel="Persen pesan")
     ax.xaxis.set_major_formatter(id_num)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False)

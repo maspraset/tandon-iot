@@ -102,3 +102,19 @@ Berkas bertanda **ground truth** hanya untuk evaluasi. Metode deteksi harus mema
 
 Catatan: setelah PDAM pulih (SC-05), lockout lepas pada 25 % lalu pompa langsung menguras tandon lagi
 sehingga terjadi trip kerja kering kedua. Perilaku ini muncul dari logika kendali, bukan disuntikkan.
+
+## Data ukur: `data/measured/`
+
+Hasil uji kinerja 25 Desember 2026 (Bab 5.2 laporan), **bukan data sintetis**. Diolah dengan `python analytics/qos.py`.
+
+| Berkas | Isi |
+|---|---|
+| `skenario.csv` | Awal dan akhir setiap skenario (epoch ms) |
+| `pesan-edge.csv` | Setiap pesan yang tiba di broker edge: waktu, node, jenis, ukuran payload, `boot`, `seq`, `ts_ms`; kolom `info` berisi RTT (telemetri) atau jenis event dan hasil ack |
+| `telemetry.csv` | Telemetri yang tersimpan di InfluxDB; `t_nr` = waktu tiba di Node-RED |
+| `command.csv` | Perintah dan latensi aktuasinya |
+| `nodered.csv` | Lama permintaan tulis Node-RED ke InfluxDB |
+| `hmac.txt`, `netem.txt`, `jam.txt`, `jam-cloud.txt` | Waktu HMAC, gangguan jaringan yang aktif, dan `chronyc tracking` |
+| `hasil-*.csv` | Keluaran `qos.py` (Tabel 5.1 sampai 5.4) |
+
+`overhead.pcap` tidak diterbitkan, sehingga Tabel 5.4 tidak dihitung ulang bila skrip dijalankan dari repositori ini.

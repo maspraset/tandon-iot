@@ -1,0 +1,3 @@
+Koneksi,TLS,Paket,Byte TLS,Byte di jaringan,Lama (ms)
+node -> broker edge,1.2,15,2486,3492,4739
+node -> broker edge,1.2,15,2486,3492,4893

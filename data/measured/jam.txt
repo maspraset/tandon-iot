@@ -1,0 +1,28 @@
+== vm-edge, sebelum pengukuran, 2026-12-25 06:25:35
+Reference ID    : 50484330 (PHC0)
+Stratum         : 1
+Ref time (UTC)  : Thu Dec 24 23:25:31 2026
+System time     : 0.000000392 seconds fast of NTP time
+Last offset     : +0.000000393 seconds
+RMS offset      : 0.000005976 seconds
+Frequency       : 4.115 ppm fast
+Residual freq   : -0.000 ppm
+Skew            : 0.227 ppm
+Root delay      : 0.000000001 seconds
+Root dispersion : 0.000007193 seconds
+Update interval : 8.0 seconds
+Leap status     : Normal
+== vm-edge, sesudah pengukuran, 2026-12-25 07:36:21
+Reference ID    : 50484330 (PHC0)
+Stratum         : 1
+Ref time (UTC)  : Fri Dec 25 00:36:15 2026
+System time     : 0.000000914 seconds slow of NTP time
+Last offset     : -0.000000478 seconds
+RMS offset      : 0.000004042 seconds
+Frequency       : 3.700 ppm fast
+Residual freq   : -0.002 ppm
+Skew            : 0.358 ppm
+Root delay      : 0.000000001 seconds
+Root dispersion : 0.000010444 seconds
+Update interval : 8.0 seconds
+Leap status     : Normal

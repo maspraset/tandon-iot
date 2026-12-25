@@ -1,0 +1,4 @@
+$ tc -s qdisc show dev eth0
+qdisc netem 8001: root refcnt 65 limit 1000 delay 100ms loss 5%
+ Sent 2637433 bytes 10588 pkt (dropped 574, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

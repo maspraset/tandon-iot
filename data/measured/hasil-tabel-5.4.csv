@@ -1,0 +1,8 @@
+Jenis pesan,N payload,Payload,N cocok,Frame Ethernet
+Telemetri node01,142,154 (137-166),142,377 (295-526)
+Telemetri node02,78,136 (121-148),78,359 (278-360)
+Event,2,121 (121-123),2,276 (276-344)
+Status (memuat kunci sesi),1,401 (401-401),1,623 (623-623)
+Perintah terautentikasi,101,158 (156-168),101,282 (280-292)
+ack,101,64 (63-64),101,281 (215-282)
+Telemetri uplink node01,142,186 (169-198),141,310 (293-311)

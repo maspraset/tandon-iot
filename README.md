@@ -27,10 +27,10 @@ Wokwi ESP32 ×2 ──MQTTS──▶ Mosquitto + gateway Python ──MQTTS─�
 | `sim/` | Pembangkit data sintetis 28 hari untuk rumah tangga 4 orang |
 | `analytics/` | `run.py`: analisis A-01 sampai A-13. `qos.py`: latensi, PDR, dan ukuran pesan dari data ukur |
 | `notebooks/` | Analisis yang bisa dijalankan dari browser |
-| `data/` | Data sintetis (`sim/`), hasil analisis (`analysis/`), dan kamus data (`README.md`) |
+| `data/` | Data sintetis (`sim/`), hasil analisisnya (`analysis/`), data ukur uji kinerja (`measured/`), dan kamus data (`README.md`) |
 | `tests/` | `security/`: uji keamanan broker (dijalankan GitHub Actions) dan serangan perintah. `check_dashboard.py`: pemeriksaan data dashboard analitik |
 
-Data di `data/sim/` dan `data/analysis/` **sintetis**. Data dari kedua node disimpan terpisah di InfluxDB.
+Data di `data/sim/` dan `data/analysis/` **sintetis**. Data di `data/measured/` hasil pengukuran sistem pada 25 Desember 2026. Data dari kedua node disimpan terpisah di InfluxDB.
 
 ## Menjalankan analisis
 
