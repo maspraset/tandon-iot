@@ -118,7 +118,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": []
@@ -203,7 +203,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": []
@@ -288,7 +288,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": []
@@ -543,7 +543,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": []
@@ -859,7 +859,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": [
@@ -1073,7 +1073,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": [
@@ -1112,6 +1112,18 @@
                   "mode": "fixed",
                   "fixedColor": "#8e8e8e"
                 }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "jam"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
               }
             ]
           }
@@ -1453,7 +1465,7 @@
     {
       "id": 16,
       "type": "state-timeline",
-      "title": "Interval kebocoran: hasil deteksi dibanding label",
+      "title": "Interval kebocoran: hasil deteksi dibanding label (sumbu waktu: bulan/tanggal)",
       "description": "Baris Label memakai ground truth dan hanya untuk evaluasi",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
@@ -1735,6 +1747,18 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:DD/MM"
+              }
+            ]
           }
         ]
       },
@@ -1968,6 +1992,22 @@
               {
                 "id": "max",
                 "value": 3.5
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:DD/MM"
               }
             ]
           }
@@ -2103,6 +2143,18 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "jam"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
           }
         ]
       },
@@ -2236,6 +2288,18 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:DD/MM"
+              }
+            ]
           }
         ]
       },
@@ -2364,7 +2428,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0,
           "min": 0
         },
@@ -2408,6 +2472,18 @@
               {
                 "id": "custom.lineWidth",
                 "value": 2
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:DD/MM"
               }
             ]
           }
@@ -2526,7 +2602,7 @@
               }
             ]
           },
-          "unit": "litre",
+          "unit": "suffix:L",
           "decimals": 0
         },
         "overrides": [
@@ -2650,7 +2726,8 @@
               "type": "auto"
             },
             "wrapText": true,
-            "inspect": false
+            "inspect": false,
+            "minWidth": 100
           },
           "mappings": [],
           "color": {
@@ -3131,7 +3208,7 @@
               },
               {
                 "id": "custom.width",
-                "value": 80
+                "value": 100
               }
             ]
           },
@@ -3175,7 +3252,7 @@
               },
               {
                 "id": "custom.width",
-                "value": 140
+                "value": 170
               }
             ]
           }
@@ -3341,7 +3418,7 @@
               },
               {
                 "id": "custom.width",
-                "value": 80
+                "value": 100
               }
             ]
           },
@@ -3441,6 +3518,6 @@
   "timezone": "Asia/Jakarta",
   "title": "Analitik Tandon Air — data sintetis",
   "uid": "tandon-analitik",
-  "version": 1,
+  "version": 2,
   "weekStart": "monday"
 }

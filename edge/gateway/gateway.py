@@ -14,6 +14,7 @@ import signal
 import sqlite3
 import threading
 import time
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 
 import paho.mqtt.client as mqtt
@@ -117,6 +118,7 @@ class Gateway:
         self.wake, self.stop_evt = threading.Event(), threading.Event()
         self.nodes: dict[str, Node] = {}
         self.pending: dict[tuple[str, int], dict] = {}
+        self.recent = defaultdict(lambda: deque(maxlen=200))   # cap waktu yang baru dipakai, per topik
         self.pump_want, self.origin, self.lease_at = False, "", 0.0
         self.blocked = ""                           # alasan auto-fill diblokir yang terakhir dicatat
         self.auto_hold = False
@@ -181,7 +183,11 @@ class Gateway:
     def enqueue(self, topic: str, msg: dict, retain: bool = False) -> None:
         now, sampled = time.time_ns() // 1_000_000, msg.get("ts_ms", 0) if msg.get("held") else 0
         # telemetri susulan dicatat pada saat pengambilannya, agar riwayat tidak menumpuk di saat koneksi pulih
-        msg["gw"], msg["t_gw"] = "gw01", int(sampled) if now - HELD_MAX_MS < sampled < now else now
+        t, recent = int(sampled) if now - HELD_MAX_MS < sampled < now else now, self.recent[topic]
+        while t in recent:                          # dua titik InfluxDB dengan cap waktu yang sama akan saling menimpa
+            t += 1
+        recent.append(t)
+        msg["gw"], msg["t_gw"] = "gw01", t
         self.db.execute("INSERT INTO outbox(topic, payload, retain) VALUES (?, ?, ?)",
                         (topic, json.dumps(msg, separators=(",", ":")), int(retain)))
         self.db.commit()

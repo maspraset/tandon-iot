@@ -10,7 +10,7 @@
 #include <mbedtls/base64.h>
 #include "secrets.h"                           // NODE_ID, MQTT_HOST, MQTT_PASS, CA_CERT, GW_PUBKEY_PEM
 
-#define FW_VERSION "2.2.0"
+#define FW_VERSION "2.2.1"
 #define TOPIC(kind) "tandon/gw01/" NODE_ID "/" kind
 const char TOPIC_TELEMETRY[] = TOPIC("telemetry"), TOPIC_EVENT[] = TOPIC("event"), TOPIC_STATUS[] = TOPIC("status");
 const char TOPIC_ACK[] = TOPIC("ack"), TOPIC_CMD[] = TOPIC("cmd"), TOPIC_PING[] = TOPIC("ping"), TOPIC_PONG[] = TOPIC("pong");
@@ -347,7 +347,6 @@ void sendTelemetry() {
            (unsigned long long)(held ? s.ts : nowMs() - (uint64_t)(age * clockRate)), s.body, rtt, held ? ",\"held\":true" : "");
   if (!mqtt.publish(TOPIC_TELEMETRY, b, false, 0)) return;   // QoS 0, terenkripsi di dalam record TLS
   s.sentUs = esp_timer_get_time(); bufSent++;
-  if (bufSent < bufLen) lastSyncMs = now - CLOCK_FRESH_MS - 1;   // masih ada antrean: satu pong untuk setiap pesan
   if (telemetryMs >= 1000 || s.seq % 25 == 1) Serial.printf("[TEL] %s\n", b);
 }
 

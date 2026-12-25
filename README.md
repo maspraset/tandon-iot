@@ -25,10 +25,10 @@ Wokwi ESP32 ×2 ──MQTTS──▶ Mosquitto + gateway Python ──MQTTS─�
 | `cloud/` | Caddy, Node-RED (`node-red/flows.json`), dan InfluxDB |
 | `grafana/` | `dashboard.json` (riwayat live), `bukti-uji.json` (bukti pengujian), `dashboard-analitik.json` (data sintetis) |
 | `sim/` | Pembangkit data sintetis 28 hari untuk rumah tangga 4 orang |
-| `analytics/` | Analisis A-01 sampai A-13 |
+| `analytics/` | `run.py`: analisis A-01 sampai A-13. `qos.py`: latensi, PDR, dan ukuran pesan dari data ukur |
 | `notebooks/` | Analisis yang bisa dijalankan dari browser |
 | `data/` | Data sintetis (`sim/`), hasil analisis (`analysis/`), dan kamus data (`README.md`) |
-| `tests/` | Pemeriksaan data dashboard analitik |
+| `tests/` | `security/`: uji keamanan broker (dijalankan GitHub Actions) dan serangan perintah. `check_dashboard.py`: pemeriksaan data dashboard analitik |
 
 Data di `data/sim/` dan `data/analysis/` **sintetis**. Data dari kedua node disimpan terpisah di InfluxDB.
 
@@ -43,6 +43,13 @@ pip install numpy pandas requests
 python analytics/run.py --data data/sim --out data/analysis
 python tests/check_dashboard.py --base https://maspraset.github.io/tandon-iot/data/analysis
 ```
+
+## Menjalankan pengujian
+
+- **Keamanan broker (S-01 sampai S-04, S-06):** tab *Actions* → *Uji keamanan broker* → *Run workflow*. Perlu dua secret: `NODE01_PW` dan `CA_CRT`.
+- **Penyadapan dan serangan perintah (S-07 sampai S-11):** `bash edge/uji-keamanan.sh` di vm-edge.
+- **Uplink putus (T-14):** `edge/uji-t14.sh` di vm-edge.
+- **Kinerja (Bab 5.2):** `edge/uji-kinerja.sh` di vm-edge, `cloud/ekspor-qos.sh` di vm-cloud, lalu `python analytics/qos.py` di laptop.
 
 ## Menjalankan sistem
 
