@@ -14,6 +14,9 @@ Wokwi ESP32 ×2 ──MQTTS──▶ Mosquitto + gateway Python ──MQTTS─�
 | Node 1, tandon bawah dan pompa | https://wokwi.com/projects/483334612528322561 |
 | Node 2, toren, pelampung, katup | https://wokwi.com/projects/483334566926793729 |
 | Dashboard kendali (perlu login) | https://prasetyo-tandon-app.duckdns.org/dashboard |
+| Dashboard riwayat, satu jam terakhir | https://punygrotto2315.grafana.net/public-dashboards/5dcffacf0ab64370a2329e6bfa0668e5 |
+| Dashboard riwayat, data uji 25 Desember 2026 | https://punygrotto2315.grafana.net/public-dashboards/5dcffacf0ab64370a2329e6bfa0668e5?from=1798149000000&to=1798166400000 |
+| Dashboard analitik, data sintetis | https://punygrotto2315.grafana.net/public-dashboards/0f6ad6bd9c4d4128849a13d4f92ac123 |
 | Notebook analitik (Google Colab) | https://colab.research.google.com/github/maspraset/tandon-iot/blob/main/notebooks/analytics.ipynb |
 
 ## Isi repositori
