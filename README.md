@@ -17,7 +17,7 @@ Wokwi ESP32 ×2 ──MQTTS──▶ Mosquitto + gateway Python ──MQTTS─�
 | Dashboard riwayat, satu jam terakhir | https://punygrotto2315.grafana.net/public-dashboards/5dcffacf0ab64370a2329e6bfa0668e5 |
 | Dashboard riwayat, data uji 25 Desember 2026 | https://punygrotto2315.grafana.net/public-dashboards/5dcffacf0ab64370a2329e6bfa0668e5?from=1798149000000&to=1798166400000 |
 | Dashboard analitik, data sintetis | https://punygrotto2315.grafana.net/public-dashboards/0f6ad6bd9c4d4128849a13d4f92ac123 |
-| Notebook analitik (Google Colab) | https://colab.research.google.com/github/maspraset/tandon-iot/blob/main/notebooks/analytics.ipynb |
+| Notebook analitik, hasil sudah tersimpan | https://github.com/maspraset/tandon-iot/blob/main/notebooks/analytics.ipynb |
 
 ## Isi repositori
 
@@ -29,7 +29,7 @@ Wokwi ESP32 ×2 ──MQTTS──▶ Mosquitto + gateway Python ──MQTTS─�
 | `grafana/` | `dashboard.json` (riwayat live), `bukti-uji.json` (bukti pengujian), `dashboard-analitik.json` (data sintetis) |
 | `sim/` | Pembangkit data sintetis 28 hari untuk rumah tangga 4 orang |
 | `analytics/` | `run.py`: analisis A-01 sampai A-13. `qos.py`: latensi, PDR, dan ukuran pesan dari data ukur |
-| `notebooks/` | Analisis yang bisa dijalankan dari browser |
+| `notebooks/` | Analisis yang sama dalam bentuk notebook, lengkap dengan hasilnya |
 | `data/` | Data sintetis (`sim/`), hasil analisisnya (`analysis/`), data ukur uji kinerja (`measured/`), dan kamus data (`README.md`) |
 | `tests/` | `security/`: uji keamanan broker (dijalankan GitHub Actions) dan serangan perintah. `check_dashboard.py`: pemeriksaan data dashboard analitik |
 
@@ -37,7 +37,7 @@ Data di `data/sim/` dan `data/analysis/` **sintetis**. Data di `data/measured/` 
 
 ## Menjalankan analisis
 
-Tanpa memasang apa pun: buka notebook Colab di atas, lalu pilih *Runtime → Run all*.
+Hasilnya sudah tersimpan di [notebook](notebooks/analytics.ipynb), jadi dapat dibaca tanpa dijalankan. Untuk menjalankan ulang di browser, buka [notebook yang sama di Google Colab](https://colab.research.google.com/github/maspraset/tandon-iot/blob/main/notebooks/analytics.ipynb), lalu pilih *Runtime → Run all*. Colab kadang menolak memberi mesin untuk akun atau lokasi tertentu; pakai cara di bawah bila itu terjadi.
 
 Di komputer sendiri:
 
